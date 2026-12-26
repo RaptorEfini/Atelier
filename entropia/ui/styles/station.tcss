@@ -1,0 +1,101 @@
+Display { height: 1; width: 1fr; }
+Screen { background: $background; color: $foreground; }
+ContextRail { height: 3; background: $surface; padding-top: 1; }
+CommandRail { height: 3; padding-top: 1; background: $surface; }
+#deck {
+    padding: 1 3;
+    height: 1fr;
+    scrollbar-size: 1 1;
+    scrollbar-color: $line;
+    scrollbar-background: $background;
+}
+.tight #deck { padding: 0 1; }
+.tight ContextRail, .tight CommandRail { height: 2; padding: 0; }
+Portal #deck { padding: 0 0 1 0; }
+AppCarousel { height: 1fr; min-height: 13; }
+#description { height: 2; text-align: center; color: $foreground; }
+Position { height: 1; }
+.catalog { height: 1fr; min-height: 16; }
+.library { width: 2fr; margin-right: 2; }
+AppCartridge { height: 1fr; width: 3fr; background: $surface; padding: 1 3; }
+.tight AppCartridge { padding: 0 1; }
+Input { border: none; background: $panel; padding: 0 1; height: 1; color: $foreground; }
+Input:focus { border: none; background: $panel; color: $accent; text-style: bold; }
+Input > .input--placeholder { color: $muted; }
+Input > .input--cursor { background: $accent; color: $background; }
+TextArea { height: 5; border: none; background: $background; }
+TextArea:focus { border: none; border-left: thick $accent; }
+.library Input, .library BankSelector { margin-bottom: 1; }
+#tools { height: 1fr; }
+.heading {
+    color: $primary; text-style: bold; background: $panel;
+    padding: 0 1; height: 1; margin-bottom: 1;
+}
+.tight .heading { margin-bottom: 0; }
+Help { align: center middle; background: $background 70%; }
+Help > Vertical { width: 68; height: auto; padding: 1 2; border: tall $primary; background: $surface; }
+InstrumentPanel {
+    width: 1fr; height: auto; background: $surface;
+    padding: 1 2; margin: 0 1 1 0;
+}
+.tight InstrumentPanel { padding: 0 1; }
+.row { height: auto; width: 1fr; }
+.column { height: auto; width: 1fr; }
+.narrow { width: 2fr; }
+.wide { width: 3fr; }
+.gap { margin-bottom: 1; }
+.muted { color: $muted; }
+.accent { color: $accent; text-style: bold; }
+DiagnosticList { height: 6; }
+Timeline, DigitalReadout { height: 3; }
+DepthSelector { height: 3; }
+.tight DepthSelector { height: 2; }
+#summary { margin-bottom: 1; }
+.tight #summary { display: none; }
+#sample LoadingIndicator { height: 1; }
+PatchBay { height: 4; }
+SignalTrace { height: 6; }
+RadarChart, RadialGauge, PixelGlyph { height: 10; }
+.tight SignalTrace { height: 4; }
+.tight RadarChart, .tight RadialGauge { height: 7; }
+Selector:focus, ModuleSlot:focus { border-left: thick $accent; }
+Selector, ModuleSlot { border-left: thick $surface; }
+AppCarousel, AppCarousel:focus { border: none; }
+.team .heading { color: $team; }
+#routes { height: 4; }
+#headers { height: 2; }
+#payload { height: 4; }
+.tight #payload { height: 2; }
+Stats { height: 6; }
+#findings { height: 6; }
+.tight #legend { height: 1; }
+.tight #checks { height: 7; }
+.tight #traits { height: 1; }
+Factors { height: 3; }
+#services { height: 4; }
+.team { background: $background 94%; }
+.team InstrumentPanel, .team ContextRail, .team CommandRail { background: $team 8%; }
+.team .heading, .team ScopeSelector { background: $team 15%; }
+#environment { width: 5fr; }
+#scenes { width: 8fr; }
+#projects { width: 5fr; }
+.bench { height: auto; }
+#inventory { width: 24; margin-right: 1; height: auto; }
+#components { height: 21; }
+.tight #components { height: 19; }
+#desk { width: 1fr; height: auto; }
+#sample { height: auto; min-height: 11; background: $surface; padding: 1; }
+#sample > AppCarousel { height: 14; }
+#sample > AppCartridge { height: 19; }
+#sample > Display { margin-bottom: 1; }
+#sample.disabled { opacity: 50%; }
+#sample.warning { border-top: thick $warning; }
+#sample.error { border-top: thick $error; }
+#sample.loading { border-top: dashed $primary; }
+#sample.focused { border-left: thick $accent; }
+#sample > .demo-focus { background: $panel; }
+.tight #sample { padding: 0 1; }
+.tight #desk .gap { margin-bottom: 0; }
+.model-controls InstrumentPanel { padding: 0 2; }
+.tight .model-controls InstrumentPanel { padding: 0 1; }
+#evaluations { height: 2; }
