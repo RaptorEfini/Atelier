@@ -5,8 +5,17 @@ from math import atan2, cos, hypot
 
 from rich.text import Text
 
+Glyph = str | tuple[str, ...]
 
-def sprite(name):
+
+def sprite(name: Glyph):
+    """Resolve a built-in name or a local 20×20 mask, without global registration."""
+    if not isinstance(name, str):
+        if len(name) != 20 or any(
+            len(row) != 20 or set(row) - set("01234") for row in name
+        ):
+            raise ValueError("expected 20×20 pixels with values 0..4")
+        return [list(map(int, row)) for row in name]
     pixels = [[0] * 20 for _ in range(20)]
 
     def rect(x, y, w, h, c=1):

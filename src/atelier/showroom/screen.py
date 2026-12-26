@@ -8,6 +8,7 @@ from ..components import (
     AppCarousel,
     AppCartridge,
     BankSelector,
+    Branch,
     Branding,
     Command,
     CommandRail,
@@ -18,6 +19,8 @@ from ..components import (
     Display,
     EvidenceInspector,
     InstrumentPanel,
+    MatrixRow,
+    MessageBlock,
     ModuleSlot,
     PatchBay,
     PixelGlyph,
@@ -27,7 +30,9 @@ from ..components import (
     SegmentedMeter,
     SignalTrace,
     Sparkline,
+    StatusMatrix,
     Timeline,
+    TreeNavigator,
 )
 from ..foundations import PALETTES
 from ..patterns import Station
@@ -57,21 +62,54 @@ COMPONENTS = (
     DiagnosticList,
     Timeline,
     EvidenceInspector,
+    TreeNavigator,
+    StatusMatrix,
+    MessageBlock,
 )
 
 
 def specimen(component, variant, state):
     level = (36, 78, 98)[variant]
     values = SAMPLES[variant:] + SAMPLES[:variant]
+    mask = tuple(
+        "".join("3" if i == j else "1" if i + j == 19 else "0" for i in range(20))
+        for j in range(20)
+    )
     glyph = ("flask", "gear", "shield")[variant]
     factories = {
+        TreeNavigator: lambda: TreeNavigator(
+            (
+                Branch("mix", "Studio", (Branch("a", "Voz"), Branch("b", "Piano"))),
+                Branch("out", "Salida"),
+            ),
+            index=variant,
+        ),
+        StatusMatrix: lambda: StatusMatrix(
+            ("IN", "OUT", "FX"),
+            [
+                MatrixRow("Voz", (True, True, False)),
+                MatrixRow("Piano", (True, None, True)),
+                MatrixRow("Aux", (False, False, None)),
+            ],
+            variant,
+        ),
+        MessageBlock: lambda: MessageBlock(
+            ("Estudio", "Cabina", "Mezcla")[variant],
+            (
+                "Prueba de sonido",
+                "Canal 2 en espera.\nRepetir [A] al final.",
+                "Nivel estable",
+            )[variant],
+            outgoing=variant == 1,
+            stamp="14:20",
+        ),
         RadialGauge: lambda: RadialGauge(level),
         RadarChart: lambda: RadarChart([values[:6], values[6:12]]),
         SignalTrace: lambda: SignalTrace(values),
         Sparkline: lambda: Sparkline(values),
         DigitalReadout: lambda: DigitalReadout(level, "ms"),
         SegmentedMeter: lambda: SegmentedMeter(level),
-        PixelGlyph: lambda: PixelGlyph(glyph),
+        PixelGlyph: lambda: PixelGlyph(mask if variant == 2 else glyph),
         AppCarousel: lambda: AppCarousel(GROUPS, variant),
         AppCartridge: lambda: AppCartridge(ITEMS[variant]),
         InstrumentPanel: lambda: InstrumentPanel(

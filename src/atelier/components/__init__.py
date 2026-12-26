@@ -23,6 +23,7 @@ from .graphics import (
     SignalTrace,
     Sparkline,
 )
+from .instruments import Branch, MatrixRow, MessageBlock, StatusMatrix, TreeNavigator
 from .navigation import (
     AppCarousel,
     AppCartridge,
@@ -40,6 +41,7 @@ __all__ = [
     "AppCarousel",
     "AppCartridge",
     "BankSelector",
+    "Branch",
     "Branding",
     "CarouselItem",
     "CartridgeItem",
@@ -52,6 +54,8 @@ __all__ = [
     "Display",
     "EvidenceInspector",
     "InstrumentPanel",
+    "MatrixRow",
+    "MessageBlock",
     "ModuleSlot",
     "PatchBay",
     "PixelGlyph",
@@ -62,6 +66,8 @@ __all__ = [
     "Selector",
     "SignalTrace",
     "Sparkline",
+    "StatusMatrix",
     "Timeline",
+    "TreeNavigator",
     "fit",
 ]
