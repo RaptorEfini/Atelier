@@ -1,0 +1,15 @@
+#deck {
+    padding: 1 3;
+    height: 1fr;
+    scrollbar-size: 1 1;
+    scrollbar-color: $secondary;
+    scrollbar-background: $background;
+}
+Station.tight #deck { padding: 0 1; }
+Station.tight ContextRail, Station.tight CommandRail { height: 2; padding: 0; }
+Station.tight AppCartridge { padding: 0 1; }
+Station.tight .heading { margin-bottom: 0; }
+Station.tight InstrumentPanel { padding: 0 1; }
+Station.tight DepthSelector { height: 2; }
+Station.tight SignalTrace { height: 4; }
+Station.tight RadarChart, Station.tight RadialGauge { height: 7; }
