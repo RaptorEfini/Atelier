@@ -1,87 +1,102 @@
-# Entropía · E–07
+# Atelier
 
-Estación experimental de ingeniería en Python y Textual. El portal da acceso a siete instrumentos y a **Atelier**, un banco de pruebas para sus 21 componentes.
+Biblioteca de 21 componentes para aplicaciones [Textual](https://textual.textualize.io/). Los indicadores y gráficos se dibujan con Rich, bloques Unicode y celdas Braille. Funciona con Python 3.10 o posterior.
 
-![Portal de Entropía con el tema Vacuum](docs/portal.png)
+![Showroom con una muestra de RadarChart](examples/showroom.png)
 
-**SIM** indica que todos los datos proceden de muestras locales. Los controles modifican la sesión en memoria. Al salir se descartan favoritos, borradores, mezclas e historiales. La aplicación funciona sin credenciales ni conexión. No envía peticiones, ejecuta modelos, inspecciona repositorios ni altera el sistema.
+## Instalación y showroom
 
-## Ubuntu en WSL
-
-Abre Ubuntu 22.04 o posterior en Windows Terminal. Usa Python 3.10 o posterior y una fuente monoespaciada con bloques Unicode y Braille. El diseño admite 80×24 celdas y aprovecha 120×40 o más. Para ver los colores completos, comprueba que la variable `NO_COLOR` esté desactivada.
-
-Desde la carpeta del proyecto que contiene `pyproject.toml` ejecuta
+Desde el directorio del proyecto en Linux o Ubuntu bajo WSL, ejecuta
 
 ```bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-entropia
+atelier showroom
 ```
 
-En una terminal nueva, activa de nuevo el entorno con `source .venv/bin/activate`. También puedes lanzar `python -m entropia`.
+También puedes usar `python -m atelier showroom`. Para ver los colores elige una terminal con color de 24 bits y desactiva `NO_COLOR`. Prueba los tamaños 80×24 y 120×40.
 
-## Primer recorrido
-
-1. Pulsa **→** para elegir Evaluation y **Enter** para abrir su catálogo.
-2. Pulsa **↓** y **Enter** para abrir PR Scanner. Cambia la profundidad con **→** hasta Forensic.
-3. Pulsa **S** para reproducir el escaneo. Usa **↑ ↓** para ver la evidencia de cada hallazgo, incluida la diferencia entre el alcance de OR-218 y la implementación.
-4. Pulsa **Esc** para volver al catálogo con la selección intacta. **F2** abre Atelier desde cualquier nivel.
-
-![PR Scanner con siete controles y evidencia de OR-218](docs/pr.png)
-
-| Tecla | Acción |
+| Teclas | Acción |
 | --- | --- |
-| Flechas y Enter | Cambiar la selección y abrir o confirmar |
-| Tab / Mayús+Tab | Mover el foco hacia delante o atrás |
-| Esc | Regresar un nivel o cerrar la ayuda |
-| F1 / F2 | Ayuda contextual / Atelier |
-| Ctrl+P | Buscar en todas las categorías |
-| Ctrl+T | Alternar Vacuum, Amber y Crystal |
-| Ctrl+Q | Salir |
-| Re Pág / Av Pág | Desplazar una vista larga |
+| ↑ ↓ y Tab | Elegir un componente y mover el foco entre controles |
+| V | Alternar datos A, B y C |
+| S | Recorrer enabled, disabled, focused, warning, error y loading |
+| W / D | Cambiar el ancho de la muestra y alternar entre una y dos instancias |
+| Ctrl+T / Ctrl+Q | Cambiar el tema o salir |
 
-La barra inferior admite clics. El símbolo `^` representa Ctrl. En Vacuum, la barra ámbar marca el foco y el turquesa identifica selecciones que lo conservan al cambiar de control. En el catálogo pulsa **/** para buscar, **↓** para ir de la búsqueda a los resultados, **F** para alternar favoritos y **R** para consultar los últimos instrumentos de la sesión. Hay dos favoritos iniciales, Mock Composer y PR Scanner.
+Para fijar en otro entorno el commit que tienes en este checkout, tras subirlo al remoto, usa
 
-## Arranque directo
+```bash
+REV=$(git rev-parse HEAD)
+python -m pip install "atelier-tui @ git+https://github.com/RaptorEfini/Atelier.git@${REV}"
+```
 
-Usa `entropia --help` para consultar las opciones. Puedes combinar un instrumento con un tema, por ejemplo `entropia models --theme amber`.
+## Integración mínima
 
-| Comando | Qué probar |
+Ejecuta `python examples/minimal.py` para abrir este [ejemplo](examples/minimal.py).
+
+```python
+from textual.app import App
+from atelier.components import DigitalReadout, InstrumentPanel, RadialGauge
+
+
+class Monitor(App):
+    def compose(self):
+        yield InstrumentPanel("INPUT", RadialGauge(64), DigitalReadout(-12.5, "dB"))
+
+
+if __name__ == "__main__":
+    Monitor().run()
+```
+
+Cada componente aporta su propio `DEFAULT_CSS` acotado. La aplicación conserva su tema. Los gráficos usan Vacuum como respaldo si el tema activo es desconocido. Para optar por un tema completo, añade estas líneas al método `on_mount` de tu aplicación.
+
+```python
+from atelier.foundations import register_themes
+
+register_themes(self)
+self.theme = "amber"  # vacuum, amber, crystal
+```
+
+El registro no cambia el tema activo por sí solo. `PALETTES` expone los tokens de `Palette`. Puedes asignar `widget.signal_override = "#70d4ff"` a un `Display` para modificar señal y brillo. Restablece el valor con `None`. Los colores `good`, `warning` y `error` mantienen su significado.
+
+## API pública
+
+Importa los widgets desde `atelier.components`.
+
+| Familia | Componentes |
 | --- | --- |
-| `entropia mocks` | Elige Chaos para ver el conflicto. En el rack usa ← → para ajustar niveles, Enter para encender o apagar y S para guardar en User. |
-| `entropia http` | Selecciona una ruta, edita método, URL, cabeceras y cuerpo. Ctrl+R reproduce la siguiente respuesta grabada de la ruta. Los textos editados no se interpretan. |
-| `entropia models` | C cambia el modelo de comparación. A selecciona el examen adversarial perfecto de Sora. V pasa a la segunda versión con nuevas muestras y menor saturación. |
-| `entropia pr` | Compara Quick, Standard, Deep y Forensic. Cada profundidad agrega verificaciones y hallazgos simulados. |
-| `entropia entropy` | Enter alterna Personal y Team. Los indicadores describen espera, acoplamiento y reintentos del sistema. |
-| `entropia doctor` | M recorre Diagnose, Repair y Recovery. Enter sobre una fila simula la acción. Recovery restaura la captura inicial en memoria. |
-| `entropia guard` | W cambia la ventana temporal. Selecciona servicios con ↑ ↓ y compara la latencia p95 con el registro de incidentes y despliegues. |
-| `entropia atelier` | Explora los controles, sus estados y su comportamiento con distintas dimensiones. |
+| Navegación | AppCarousel, AppCartridge, PixelGlyph, ContextRail, CommandRail |
+| Paneles y estado | InstrumentPanel, Annunciator, DiagnosticList, Timeline, EvidenceInspector |
+| Controles | BankSelector, DepthSelector, ScopeSelector, ModuleSlot, PatchBay |
+| Instrumentación | DigitalReadout, SegmentedMeter, RadialGauge, RadarChart, SignalTrace, Sparkline |
 
-[Model Evaluator en Amber](docs/models.png) · [Entropy Meter en Crystal](docs/entropy.png) · [Atelier en Vacuum](docs/atelier.png)
+- `atelier.instrumentation` incluye `Raster(ancho, alto)`, `meter` y `spark`. Cada celda de Raster contiene 2×4 puntos. Usa `point`, `line`, `path` y `render()` para obtener líneas de Rich.
+- `atelier.foundations` ofrece `sprite` y `art` para máscaras de iconos y su composición en medios bloques.
+- `CarouselItem(name, glyph)` y `CartridgeItem(title, code, kind, glyph, description)` son modelos opcionales. También puedes pasar objetos con esos atributos. Los selectores emiten `Selector.Changed` con `selector` y `activated`.
+- `ContextRail(Branding("LAB", "AUDIO", "OK"), "01", "INPUT")` configura el encabezado. `CommandRail([Command("V", "Vista", "v")])` emite `CommandRail.Invoked` al hacer clic. Recibe `event.action` en `on_command_rail_invoked` y usa los bindings de Textual para el teclado.
+- `atelier.patterns.Station` es una pantalla opcional. Define `branding`, `caption`, `code`, `commands` y `common`. Implementa `body()` como generador de widgets. `control(key)` recibe los comandos locales por teclado o clic. La aplicación puede gestionar los comandos comunes con sus bindings y mensajes.
+- `atelier.showroom.Showroom` se monta como cualquier `Screen` con `push_screen`. Sus muestras viven en `src/atelier/showroom/`.
 
-## Atelier y desarrollo
+## Valores y estados vacíos
 
-Usa **↑ ↓** en la lista de componentes. **V** cambia la muestra entre A, B y C. **S** recorre enabled, disabled, focused, warning, error y loading. **D** alterna una o dos instancias y **W** reduce el ancho al 75 % o al 50 %. Prueba también a cambiar el tamaño de la terminal. Los selectores de la muestra se pueden manejar con Tab, flechas y ratón.
+| Entrada | Resultado |
+| --- | --- |
+| DigitalReadout con signo o decimales | Representa el signo y el punto en tres filas. Si falta espacio o el formato es científico, emplea una línea de texto. |
+| SignalTrace o RadarChart sin muestras | Muestra `—`. Usa `set(datos)` para actualizar la gráfica. |
+| AppCarousel, DepthSelector o BankSelector sin opciones | Muestra `—`, devuelve `None` en `choice` e ignora la activación. |
+| Índice inválido al construir o reemplazar opciones | Lanza `ValueError`. Con la lista vacía solo se acepta el índice inicial 0. `choose` permite navegación circular. |
+| `meter(palette, value, n, limit)` con límite cero o negativo | Lanza `ValueError`. Con límite positivo la salida se restringe a 0…n segmentos. |
 
-- `entropia/registry.py` declara categorías, nombres, identificadores y módulos de carga diferida. Para añadir un instrumento, registra su ficha y crea una clase `Instrument` derivada de `InstrumentScreen` en el módulo asociado.
-- `entropia/ui/foundations/` reúne las paletas semánticas y los iconos. `ui/components/` contiene controles, navegación e instrumentación. `ui/patterns/` comparte navegación, foco y barras. `ui/styles/` contiene TCSS.
-- `entropia/screens/` implementa el portal, el catálogo y Atelier. Para mostrar otro widget, añade su clase a `COMPONENTS` y su fábrica a `specimen` en `screens/atelier.py`.
-- `entropia/instruments/` contiene un módulo por instrumento. Los datos reproducibles están separados en `entropia/fixtures/`.
-
-Textual gestiona pantallas, eventos y estilos. Rich compone texto multicelda y colores. Las gráficas se trazan sobre una cuadrícula de 2×4 puntos por celda y los iconos usan medios bloques. Las capturas del README solo sirven para documentar la interfaz.
-
-## Pruebas
-
-Con el entorno virtual activo ejecuta
+## Desarrollo
 
 ```bash
 python -m pip install -e '.[test]'
 python -m pytest -q
+python -m pip wheel --no-deps --wheel-dir dist .
 ```
 
-Las pruebas usan `App.run_test()` y Pilot de Textual para verificar navegación, ratón, composición, redimensionamiento, temas, estado de sesión y acciones simuladas.
+El wheel incluye los estilos del patrón y del showroom. La instalación de ejecución solo requiere Textual y Rich como dependencias directas.
 
 [Licencia MIT](LICENSE)

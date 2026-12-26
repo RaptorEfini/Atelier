@@ -1,0 +1,25 @@
+.heading {
+    color: $primary; text-style: bold; background: $panel;
+    padding: 0 1; height: 1; margin-bottom: 1;
+}
+Showroom.tight .heading { margin-bottom: 0; }
+.row { height: auto; width: 1fr; }
+.gap { margin-bottom: 1; }
+#sample LoadingIndicator { height: 1; }
+.bench { height: auto; }
+#inventory { width: 24; margin-right: 1; height: auto; }
+#components { height: 21; }
+Showroom.tight #components { height: 19; }
+#desk { width: 1fr; height: auto; }
+#sample { height: auto; min-height: 11; background: $surface; padding: 1; }
+#sample > AppCarousel { height: 14; }
+#sample > AppCartridge { height: 19; }
+#sample > Display { margin-bottom: 1; }
+#sample.disabled { opacity: 50%; }
+#sample.warning { border-top: thick $warning; }
+#sample.error { border-top: thick $error; }
+#sample.loading { border-top: dashed $primary; }
+#sample.focused { border-left: thick $accent; }
+#sample > .demo-focus { background: $panel; }
+Showroom.tight #sample { padding: 0 1; }
+Showroom.tight #desk .gap { margin-bottom: 0; }
