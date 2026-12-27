@@ -24,6 +24,7 @@ from ..components import (
     ModuleSlot,
     PatchBay,
     PixelGlyph,
+    PipelineView,
     RadarChart,
     RadialGauge,
     ScopeSelector,
@@ -37,7 +38,7 @@ from ..components import (
 from ..foundations import PALETTES
 from ..patterns import Station
 from ..styles import stylesheet
-from .samples import GROUPS, ITEMS, SAMPLES
+from .samples import GROUPS, ITEMS, SAMPLES, SEQUENCES
 
 STATES = ("enabled", "disabled", "focused", "warning", "error", "loading")
 COMPONENTS = (
@@ -65,6 +66,7 @@ COMPONENTS = (
     TreeNavigator,
     StatusMatrix,
     MessageBlock,
+    PipelineView,
 )
 
 
@@ -102,6 +104,11 @@ def specimen(component, variant, state):
             )[variant],
             outgoing=variant == 1,
             stamp="14:20",
+        ),
+        PipelineView: lambda: PipelineView(
+            SEQUENCES[variant],
+            compact=variant == 1,
+            status=state if state in ("loading", "error") else "ready",
         ),
         RadialGauge: lambda: RadialGauge(level),
         RadarChart: lambda: RadarChart([values[:6], values[6:12]]),

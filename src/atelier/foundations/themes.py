@@ -101,4 +101,18 @@ PALETTES = {
         "#93edaf",
         "#ffca77",
     ),
+    "violet": Palette(
+        "#0b0812",
+        "#15111f",
+        "#291e3d",
+        "#4a375f",
+        "#ad9fbe",
+        "#fff6eb",
+        "#bb80ff",
+        "#e0bcff",
+        "#e5aaff",
+        "#ff647f",
+        "#59ebad",
+        "#ffc061",
+    ),
 }

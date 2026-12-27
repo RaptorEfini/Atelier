@@ -35,8 +35,11 @@ from .navigation import (
     ContextRail,
     PixelGlyph,
 )
+from .pipeline import PipelineView, Stage
 
 __all__ = [
+    "PipelineView",
+    "Stage",
     "Annunciator",
     "AppCarousel",
     "AppCartridge",
