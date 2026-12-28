@@ -4,7 +4,7 @@ from atelier.showroom import COMPONENTS, ShowroomApp
 
 
 async def test_showroom_catalog_and_controls():
-    assert len(set(COMPONENTS)) == 21
+    assert len(set(COMPONENTS)) == 25
     app = ShowroomApp()
     async with app.run_test(size=(120, 40)) as pilot:
         await pilot.press("v", "d", "w", "ctrl+t")

@@ -4,7 +4,7 @@ from typing import NamedTuple
 from rich.text import Text
 from textual.message import Message
 
-from ..foundations.glyphs import art
+from ..foundations.glyphs import Glyph, art
 from .base import Display, fit, hit
 from .controls import Selector
 
@@ -20,7 +20,7 @@ class Branding:
 @dataclass(frozen=True)
 class CarouselItem:
     name: str
-    glyph: str
+    glyph: Glyph
 
 
 @dataclass(frozen=True)
@@ -28,7 +28,7 @@ class CartridgeItem:
     title: str
     code: str
     kind: str
-    glyph: str
+    glyph: Glyph
     description: str
 
 
